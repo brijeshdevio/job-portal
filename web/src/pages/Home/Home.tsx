@@ -6,7 +6,9 @@ import {
   MapPin,
   Clock,
   Briefcase,
+  ArrowRight,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function Home() {
   return (
@@ -35,8 +37,8 @@ function Hero() {
 
       {/* Search Bar */}
       <div className="mt-8 flex justify-center">
-        <div className="flex bg-base-100 shadow-lg rounded-full p-2 w-full max-w-2xl border border-primary/10">
-          <Search className="w-5 h-5 text-gray-500 mt-3 ml-3" />
+        <div className="flex bg-base-100 shadow-lg p-2 w-full max-w-2xl rounded-full border border-primary/10">
+          <Search className="opacity-70 mt-2.5 ml-3" />
           <input
             type="text"
             placeholder="Search job titles, companies…"
@@ -49,10 +51,7 @@ function Hero() {
       {/* Popular Tags */}
       <div className="mt-4 flex justify-center gap-3">
         {["Frontend", "Design", "DevOps"].map((tag) => (
-          <div
-            key={tag}
-            className="badge badge-outline badge-lg cursor-pointer"
-          >
+          <div key={tag} className="badge badge-outline cursor-pointer">
             {tag}
           </div>
         ))}
@@ -85,7 +84,10 @@ function Features() {
   return (
     <section className="py-14 px-6 grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
       {features.map((f) => (
-        <div key={f.title} className="card bg-base-100 shadow-md p-6">
+        <div
+          key={f.title}
+          className="card bg-base-100 shadow-md p-6 border border-primary/10"
+        >
           <div className="mb-4">{f.icon}</div>
           <h3 className="text-xl font-semibold">{f.title}</h3>
           <p className="mt-2 opacity-70">{f.desc}</p>
@@ -136,8 +138,11 @@ function RecentJobs() {
   return (
     <section className="py-16 px-4 max-w-6xl mx-auto">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-3xl font-bold">Recent Opportunities</h2>
-        <button className="btn btn-link">View all jobs →</button>
+        <h2 className="text-2xl font-bold">Recent Opportunities</h2>
+        <Link to="/jobs" className="btn btn-link">
+          <span>View all jobs</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
@@ -159,36 +164,30 @@ function RecentJobs() {
 
 function JobCard({ job }) {
   return (
-    <div className="card bg-base-100">
+    <div className="card bg-base-100 shadow border border-primary/10">
       <div className="card-body">
-        <div className="flex items-center gap-3">
-          <div className="avatar avatar-placeholder">
-            <div className="bg-neutral text-neutral-content w-12 rounded-full">
-              <span className="text-lg">{job.company[0]}</span>
-            </div>
-          </div>
-          <div>
-            <h3 className="text-xl font-bold">{job.title}</h3>
-            <p className="opacity-70">{job.company}</p>
-          </div>
+        <div className="mb-2">
+          <h3 className="text-xl font-bold">{job.title}</h3>
+          <p className="opacity-70">{job.company}</p>
         </div>
 
-        <div className="flex flex-wrap gap-2 mt-4 text-sm">
-          <span className="badge badge-outline badge-sm flex gap-1">
+        <div className="flex flex-wrap gap-2 text-sm">
+          <span className="badge badge-outline flex gap-1">
             <MapPin size={14} /> {job.location}
           </span>
-          <span className="badge badge-outline badge-sm flex gap-1">
+          <span className="badge badge-outline flex gap-1">
             <Briefcase size={14} /> {job.type}
           </span>
-          <span className="badge badge-outline badge-sm">{job.salary}</span>
+          <span className="badge badge-outline">{job.salary}</span>
         </div>
-        <hr className="my-4 border-t border-primary/10" />
+
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Clock size={15} />{" "}
-            <span className="text-sm opacity-70">Posted {job.posted}</span>
-          </div>
-          <button className="btn btn-primary rounded-full">Apply Now</button>
+          <p className="mt-3 text-xs text-gray-500 flex items-center gap-1">
+            <Clock size={14} /> Posted {job.posted}
+          </p>
+          <button className="btn btn-primary btn-sm rounded-full">
+            Apply Now
+          </button>
         </div>
       </div>
     </div>
