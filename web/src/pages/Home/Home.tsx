@@ -12,11 +12,11 @@ import { Link } from "react-router-dom";
 
 export function Home() {
   return (
-    <div className="min-h-screen bg-base-200">
+    <>
       <Hero />
       <Features />
       <RecentJobs />
-    </div>
+    </>
   );
 }
 
@@ -82,7 +82,7 @@ function Features() {
   ];
 
   return (
-    <section className="py-14 px-6 grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+    <section className="py-14 grid md:grid-cols-3 gap-6 mx-auto">
       {features.map((f) => (
         <div
           key={f.title}
@@ -136,7 +136,7 @@ function RecentJobs() {
   ];
 
   return (
-    <section className="py-16 px-4 max-w-6xl mx-auto">
+    <section className="py-16 mx-auto">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold">Recent Opportunities</h2>
         <Link to="/jobs" className="btn btn-link">

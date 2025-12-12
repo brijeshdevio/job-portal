@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthRoute } from "./AuthRoute";
-import { Home, Login, Signup } from "@/pages";
+import { Home, Job, Login, Signup } from "@/pages";
+import { ProtectedRoute } from "./ProtectedRoute";
 
 export function AppRoutes() {
   return (
@@ -12,6 +13,10 @@ export function AppRoutes() {
         </Route>
         <Route element={<AuthRoute restricted={false} />}>
           <Route path="/" element={<Home />} />
+          <Route path="/jobs" element={<Job />} />
+        </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route path="/jobs" element={<Job />} />
         </Route>
       </Routes>
     </BrowserRouter>
